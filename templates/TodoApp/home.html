@@ -1,0 +1,46 @@
+{% extends 'TodoApp/base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Todo Management System</h1>
+
+    <p>
+        Organize your daily tasks, track your progress, and improve your productivity with a simple and efficient Todo application.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="{% url 'task_list' %}" class="btn primary-btn">View Tasks</a>
+        <a href="{% url 'task_create' %}" class="btn secondary-btn">Create Task</a>
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="feature-card">
+        <h2>Create Tasks</h2>
+        <p>Add new tasks with titles, descriptions, and due dates.</p>
+    </div>
+
+    <div class="feature-card">
+        <h2>Manage Tasks</h2>
+        <p>Edit, update, complete, or delete tasks whenever needed.</p>
+    </div>
+
+    <div class="feature-card">
+        <h2>Search Tasks</h2>
+        <p>Quickly find tasks using the search feature.</p>
+    </div>
+
+</section>
+
+{% endblock %}

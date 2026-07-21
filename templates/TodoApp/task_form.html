@@ -1,0 +1,37 @@
+{% extends 'TodoApp/base.html' %}
+{% load static %}
+
+{% block title %}Task Form{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/task_form.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>
+        {% if form.instance.pk %}
+            Update Task
+        {% else %}
+            Create Task
+        {% endif %}
+    </h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="form-buttons">
+            <button type="submit" class="btn save-btn">Save Task</button>
+            <a href="{% url 'task_list' %}" class="btn cancel-btn">Cancel</a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

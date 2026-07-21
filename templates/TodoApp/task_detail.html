@@ -1,0 +1,58 @@
+{% extends 'TodoApp/base.html' %}
+{% load static %}
+
+{% block title %}Task Details{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/task_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="task-card">
+
+    <h1>{{ task.title }}</h1>
+
+    <div class="task-info">
+
+        <p>
+            <strong>Description:</strong><br>
+            {{ task.description }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+
+            {% if task.completed %}
+                <span class="completed">Completed</span>
+            {% else %}
+                <span class="pending">Pending</span>
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>Due Date:</strong>
+            {{ task.due_date }}
+        </p>
+
+        <p>
+            <strong>Created At:</strong>
+            {{ task.created_at|date:"M d, Y H:i" }}
+        </p>
+
+        <p>
+            <strong>Last Updated:</strong>
+            {{ task.updated_at|date:"M d, Y H:i" }}
+        </p>
+
+    </div>
+
+    <div class="actions">
+        <a href="{% url 'task_update' task.id %}" class="btn edit-btn">Edit</a>
+        <a href="{% url 'task_delete' task.id %}" class="btn delete-btn">Delete</a>
+        <a href="{% url 'task_list' %}" class="btn back-btn">Back</a>
+    </div>
+
+</div>
+
+{% endblock %}

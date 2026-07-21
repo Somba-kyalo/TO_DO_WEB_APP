@@ -1,0 +1,34 @@
+{% extends 'TodoApp/base.html' %}
+{% load static %}
+
+{% block title %}Delete Task{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/task_confirm_delete.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="delete-container">
+
+    <h1>Delete Task</h1>
+
+    <p>Are you sure you want to delete the task <strong>"{{ task.title }}"</strong>?</p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit" class="btn delete-btn">
+            Yes, Delete
+        </button>
+
+        <a href="{% url 'task_detail' task.id %}" class="btn cancel-btn">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
